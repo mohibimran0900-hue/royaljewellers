@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Story | Royal Jewellers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announcement">✦ THE STORY BEHIND THE SPARKLE ✦</div>
+
+<header class="navbar">
+  <a class="logo" href="index.html">
+    <span class="crown">♛</span>
+    <span>ROYAL<small>JEWELLERS</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a class="active" href="about.html">About</a>
+    <a href="shop.html">Shop</a>
+    <a href="collection.html">Collection</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-button" id="openWishlist">♡ <span id="wishlistCount">0</span></button>
+    <button class="icon-button" id="openCart">🛒 <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <span class="eyebrow">OUR STORY</span>
+  <h1>Inspired by <em>Elegance.</em></h1>
+  <p>Royal Jewellers is a luxury jewellery storefront concept built around thoughtful design and memorable moments.</p>
+</section>
+
+<section class="content-section two-column">
+  <div>
+    <span class="eyebrow">WELCOME TO OUR WORLD</span>
+    <h2>Where Beauty Meets Meaning</h2>
+    <p>Royal Jewellers celebrates the little details that make a moment unforgettable. Our visual identity combines deep black tones, warm gold accents and a calm, modern shopping experience.</p>
+    <p>Our curated storefront focuses on three signature categories: rings, lockets and necklaces. Each collection has its own character, from understated elegance to statement-inspired styling.</p>
+    <p>Our goal is to make browsing feel considered, personal and special — whether you are exploring a gift or looking for a piece to complement your own style.</p>
+    <a href="shop.html" class="btn gold-btn">Explore the Shop →</a>
+  </div>
+  <img class="story-photo" src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=85" alt="Jewellery details">
+</section>
+
+<section class="values-grid section">
+  <article class="value-card">
+    <span>01</span>
+    <h3>Timeless Style</h3>
+    <p>Elegant visual details designed to feel classic rather than temporary.</p>
+  </article>
+  <article class="value-card">
+    <span>02</span>
+    <h3>Thoughtful Curation</h3>
+    <p>A focused edit of rings, lockets and necklaces keeps discovery simple.</p>
+  </article>
+  <article class="value-card">
+    <span>03</span>
+    <h3>Personal Moments</h3>
+    <p>Jewellery is often tied to memories, celebrations and meaningful gifts.</p>
+  </article>
+</section>
+
+<section class="quote-band">
+  <span>♛</span>
+  <p>Make every moment feel a little more extraordinary.</p>
+  <small>ROYAL JEWELLERS</small>
+</section>
+
+<footer class="footer">
+  <a class="logo footer-logo" href="index.html">
+    <span class="crown">♛</span>
+    <span>ROYAL<small>JEWELLERS</small></span>
+  </a>
+  <p>Timeless elegance. Beautifully yours.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="collection.html">Collections</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-bottom">
+    <small>© 2026 Royal Jewellers. Demo storefront.</small>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="drawer-backdrop" id="cartOverlay">
+  <aside class="drawer glass-card">
+    <div class="drawer-head">
+      <h2>Shopping Bag</h2>
+      <button class="close-btn" id="closeCart">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="drawer-bottom">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <strong id="cartTotal">Rs. 0</strong>
+      </div>
+      <button class="btn gold-btn full-btn" id="checkoutBtn">Checkout →</button>
+    </div>
+  </aside>
+</div>
+
+<div class="drawer-backdrop" id="wishlistOverlay">
+  <aside class="drawer glass-card">
+    <div class="drawer-head">
+      <h2>Wishlist</h2>
+      <button class="close-btn" id="closeWishlist">×</button>
+    </div>
+    <div id="wishlistItems"></div>
+  </aside>
+</div>
+
+<div class="modal-backdrop" id="checkoutModal">
+  <div class="checkout-modal glass-card">
+    <button class="close-btn modal-x" id="closeCheckout">×</button>
+    <h2>Complete Your <em>Order</em></h2>
+    <p class="muted tiny">Demo only — no real order is sent.</p>
+    <form id="checkoutForm">
+      <label>Full name</label>
+      <input name="name" required>
+      <label>Phone number</label>
+      <input name="phone" required>
+      <label>Delivery address</label>
+      <textarea name="address" required></textarea>
+      <label>Payment preference</label>
+      <select name="payment">
+        <option>Cash on Delivery (Demo)</option>
+      </select>
+      <div class="checkout-total">
+        Order total <strong id="checkoutTotal">Rs. 0</strong>
+      </div>
+      <button class="btn gold-btn full-btn">Place Demo Order</button>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

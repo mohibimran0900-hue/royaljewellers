@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | Royal Jewellers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+  --gold: #d6b36a;
+  --gold-light: #f5df9b;
+  --black: #0b0b0b;
+  --card: #151515;
+  --text: #f6f1e7;
+  --muted: #aaa49a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+.shop-hero {
+  padding: 95px 20px 75px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #382a13 0%, #15110b 35%, #0b0b0b 75%);
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.shop-hero h1 {
+  font: 500 clamp(42px, 7vw, 76px) 'Cormorant Garamond', serif;
+  margin: 18px 0;
+}
+
+.shop-hero h1 em {
+  color: var(--gold);
+}
+
+.shop-hero p {
+  color: #c3bdb2;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.shop-container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 60px 22px 90px;
+}
+
+.shop-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.shop-heading h2 {
+  font: 500 43px 'Cormorant Garamond', serif;
+  margin: 12px 0;
+}
+
+.shop-heading h2 em {
+  color: var(--gold);
+}
+
+.shop-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.shop-controls {
+  display: flex;
+  gap: 14px;
+  margin: 30px 0 24px;
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #171717;
+  border: 1px solid #373126;
+  border-radius: 6px;
+  padding: 0 15px;
+}
+
+.search-box span {
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.search-box input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  padding: 15px 0;
+  font: inherit;
+  font-size: 13px;
+}
+
+.shop-controls select {
+  background: #171717;
+  color: var(--gold-light);
+  border: 1px solid #373126;
+  border-radius: 6px;
+  padding: 12px;
+  font: inherit;
+  font-size: 12px;
+  max-width: 100%;
+}
+
+.category-filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.filter-btn {
+  cursor: pointer;
+  border: 1px solid #4b402b;
+  border-radius: 30px;
+  background: transparent;
+  color: #ddd3c0;
+  padding: 11px 20px;
+  font: inherit;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--gold);
+  color: #111;
+  border-color: var(--gold);
+}
+
+.results-line {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 28px 0 18px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background: var(--card);
+  border: 1px solid #28251f;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform .3s, border-color .3s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: #927746;
+}
+
+.product-image {
+  height: 270px;
+  position: relative;
+  overflow: hidden;
+  background: #201b13;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.06);
+}
+
+.product-category {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: rgba(10, 10, 10, .85);
+  color: var(--gold-light);
+  padding: 7px 10px;
+  border-radius: 3px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.product-info {
+  padding: 18px;
+}
+
+.product-info h3 {
+  font: 500 23px 'Cormorant Garamond', serif;
+  margin: 0 0 9px;
+  min-height: 27px;
+}
+
+.product-description {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+  min-height: 38px;
+}
+
+.product-price {
+  color: var(--gold-light);
+  font-size: 15px;
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.product-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.product-actions button {
+  flex: 1;
+  padding: 10px 5px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  border-radius: 4px;
+  transition: .2s;
+}
+
+.add-cart {
+  background: var(--gold);
+  color: #111;
+  border: 1px solid var(--gold);
+}
+
+.add-cart:hover {
+  background: var(--gold-light);
+}
+
+.add-wishlist {
+  background: transparent;
+  color: var(--gold-light);
+  border: 1px solid #5a4930;
+  max-width: 44px;
+  font-size: 18px !important;
+}
+
+.add-wishlist:hover {
+  background: #342716;
+}
+
+.no-results {
+  display: none;
+  text-align: center;
+  padding: 60px 15px;
+  color: var(--muted);
+}
+
+.no-results h3 {
+  font: 32px 'Cormorant Garamond', serif;
+  color: var(--gold);
+}
+
+.shop-note {
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  margin-top: 35px;
+  line-height: 1.8;
+}
+
+.shop-footer {
+  border-top: 1px solid #302719;
+  text-align: center;
+  padding: 35px 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.shop-footer strong {
+  display: block;
+  font: 28px 'Cormorant Garamond', serif;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.toast-message {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  background: #d6b36a;
+  color: #111;
+  padding: 13px 22px;
+  border-radius: 5px;
+  z-index: 9999;
+  font-size: 12px;
+  pointer-events: none;
+  transition: .3s;
+}
+
+.toast-message.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 1000px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .product-image {
+    height: 240px;
+  }
+}
+
+@media (max-width: 700px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .product-image {
+    height: 210px;
+  }
+
+  .product-info {
+    padding: 12px;
+  }
+
+  .product-info h3 {
+    font-size: 20px;
+  }
+
+  .product-description {
+    min-height: 55px;
+  }
+
+  .product-actions button {
+    font-size: 10px;
+  }
+
+  .shop-controls {
+    flex-direction: column;
+  }
+
+  .shop-controls select {
+    width: 100%;
+  }
+
+  .shop-heading h2 {
+    font-size: 35px;
+  }
+
+  .filter-btn {
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image {
+    height: 280px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">✦ DISCOVER YOUR NEXT TREASURE ✦</div>
+
+<header class="navbar">
+  <a class="logo" href="index.html">
+    <span class="crown">♛</span>
+    <span>ROYAL<small>JEWELLERS</small></span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a class="active" href="shop.html">Shop</a>
+    <a href="collection.html">Collection</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="icon-button" id="openWishlist">♡ <span id="wishlistCount">0</span></button>
+    <button class="icon-button" id="openCart">🛒 <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="shop-hero">
+  <span class="eyebrow">THE ROYAL EDIT</span>
+  <h1>Shop <em>Jewellery.</em></h1>
+  <p>Find your favourite rings, lockets, necklaces and more.</p>
+</section>
+
+<main class="shop-container">
+
+  <div class="shop-heading">
+    <span class="eyebrow">FIND YOUR FAVOURITE</span>
+    <h2>The Jewellery <em>Boutique</em></h2>
+    <p>Choose a category or search for your next favourite piece.</p>
+  </div>
+
+  <div class="shop-controls">
+    <div class="search-box">
+      <span>⌕</span>
+      <input id="productSearch" type="search" placeholder="Search rings, lockets, necklaces..." aria-label="Search products">
+    </div>
+
+    <select id="sortProducts" aria-label="Sort products">
+      <option value="featured">Sort: Featured</option>
+      <option value="price-low">Price: Low to High</option>
+      <option value="price-high">Price: High to Low</option>
+      <option value="name">Name: A to Z</option>
+    </select>
+  </div>
+
+  <div class="category-filters">
+    <button class="filter-btn active" data-filter="all">All Jewellery</button>
+    <button class="filter-btn" data-filter="ring">Rings</button>
+    <button class="filter-btn" data-filter="locket">Lockets</button>
+    <button class="filter-btn" data-filter="necklace">Necklaces</button>
+    <button class="filter-btn" data-filter="earrings">Earrings</button>
+    <button class="filter-btn" data-filter="bracelet">Bracelets</button>
+    <button class="filter-btn" data-filter="gold">Gold Jewellery</button>
+  </div>
+
+  <p class="results-line" id="resultsLine">Showing all products</p>
+
+  <div class="product-grid" id="productGrid"></div>
+
+  <div class="no-results" id="noResults">
+    <h3>No Jewellery Found</h3>
+    <p>Try another search or choose a different category.</p>
+  </div>
+
+  <p class="shop-note">
+    Product images are illustrative. Prices shown are demo prices,
+    not verified gold or diamond market prices.
+  </p>
+
+</main>
+
+<footer class="shop-footer">
+  <strong>♛ ROYAL JEWELLERS</strong>
+  Timeless elegance. Beautifully yours.
+  <p>© 2026 Royal Jewellers. Demo storefront.</p>
+  <a href="index.html">Home</a> ·
+  <a href="about.html">About</a> ·
+  <a href="collection.html">Collections</a> ·
+  <a href="contact.html">Contact</a>
+</footer>
+
+<div class="toast-message" id="toastMessage" role="status"></div>
+
+<script>
+const products = [
+  {
+    id: 1,
+    name: "Royal Solitaire Ring",
+    category: "ring",
+    price: 12500,
+    description: "Elegant solitaire-inspired design.",
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 2,
+    name: "Classic Gold Ring",
+    category: "ring",
+    price: 9800,
+    description: "A timeless ring for everyday style.",
+    image: "https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 3,
+    name: "Diamond Style Ring",
+    category: "ring",
+    price: 18500,
+    description: "A sparkling statement design.",
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 4,
+    name: "Golden Heart Pendant",
+    category: "locket",
+    price: 8500,
+    description: "A delicate pendant-inspired piece.",
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 5,
+    name: "Royal Pendant",
+    category: "locket",
+    price: 7200,
+    description: "An elegant pendant for special moments.",
+    image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 6,
+    name: "Classic Gold Locket",
+    category: "locket",
+    price: 6900,
+    description: "A simple, timeless pendant design.",
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 7,
+    name: "Luxury Gold Necklace",
+    category: "necklace",
+    price: 25000,
+    description: "A graceful necklace for elegant occasions.",
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 8,
+    name: "Statement Necklace",
+    category: "necklace",
+    price: 32000,
+    description: "A standout design for celebrations.",
+    image: "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 9,
+    name: "Elegant Chain Necklace",
+    category: "necklace",
+    price: 14500,
+    description: "A versatile chain for everyday wear.",
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 10,
+    name: "Royal Drop Earrings",
+    category: "earrings",
+    price: 7800,
+    description: "Graceful earrings with a refined look.",
+    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 11,
+    name: "Golden Hoop Earrings",
+    category: "earrings",
+    price: 6200,
+    description: "Classic hoops for everyday elegance.",
+    image: "https://images.unsplash.com/photo-1635767798638-3665a9b7b6a4?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 12,
+    name: "Classic Stud Earrings",
+    category: "earrings",
+    price: 5500,
+    description: "Simple, delicate and versatile studs.",
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 13,
+    name: "Luxury Gold Bracelet",
+    category: "bracelet",
+    price: 11500,
+    description: "An elegant bracelet for your wrist.",
+    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 14,
+    name: "Classic Chain Bracelet",
+    category: "bracelet",
+    price: 8900,
+    description: "A versatile bracelet with a timeless look.",
+    image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 15,
+    name: "Elegant Gold Bangle",
+    category: "bracelet",
+    price: 13500,
+    description: "A sophisticated bangle-inspired design.",
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 16,
+    name: "Royal Gold Collection",
+    category: "gold",
+    price: 22000,
+    description: "Gold jewellery with a classic aesthetic.",
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 17,
+    name: "Golden Elegance",
+    category: "gold",
+    price: 19500,
+    description: "A refined gold-inspired jewellery design.",
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    id: 18,
+    name: "Premium Gold Pendant",
+    category: "gold",
+    price: 16500,
+    description: "A polished gold-inspired accessory.",
+    image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=85"
+  }
+];
+
+const grid = document.getElementById("productGrid");
+const searchInput = document.getElementById("productSearch");
+const sortSelect = document.getElementById("sortProducts");
+const resultsLine = document.getElementById("resultsLine");
+const noResults = document.getElementById("noResults");
+const toast = document.getElementById("toastMessage");
+
+let activeCategory = "all";
+let wishlist = [];
+let cart = [];
+
+function formatPrice(price) {
+  return "Rs. " + price.toLocaleString("en-PK");
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(window.shopToastTimer);
+  window.shopToastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2200);
+}
+
+function renderProducts() {
+  const query = searchInput.value.trim().toLowerCase();
+  let filtered = products.filter(product => {
+    const matchesCategory =
+      activeCategory === "all" ||
+      product.category === activeCategory;
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(query) ||
+      product.category.toLowerCase().includes(query) ||
+      product.description.toLowerCase().includes(query);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const sort = sortSelect.value;
+
+  if (sort === "price-low") {
+    filtered.sort((a, b) => a.price - b.price);
+  } else if (sort === "price-high") {
+    filtered.sort((a, b) => b.price - a.price);
+  } else if (sort === "name") {
+    filtered.sort((a, b) => a.name.localeCompare(b.name));
+  } else {
+    filtered.sort((a, b) => a.id - b.id);
+  }
+
+  grid.innerHTML = filtered.map(product => `
+    <article class="product-card">
+      <div class="product-image">
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://placehold.co/600x700/17130c/d6b36a?text=Royal+Jewellers';"
+        >
+        <span class="product-category">${product.category}</span>
+      </div>
+
+      <div class="product-info">
+        <h3>${product.name}</h3>
+        <p class="product-description">${product.description}</p>
+        <div class="product-price">${formatPrice(product.price)}</div>
+
+        <div class="product-actions">
+          <button class="add-cart" data-cart="${product.id}">
+            Add to Bag
+          </button>
+          <button class="add-wishlist"
+            data-wishlist="${product.id}"
+            aria-label="Add ${product.name} to wishlist">
+            ${wishlist.includes(product.id) ? "♥" : "♡"}
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  resultsLine.textContent =
+    `Showing ${filtered.length} of ${products.length} products`;
+
+  noResults.style.display = filtered.length ? "none" : "block";
+  grid.style.display = filtered.length ? "grid" : "none";
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    activeCategory = button.dataset.filter;
+    renderProducts();
+  });
+});
+
+searchInput.addEventListener("input", renderProducts);
+sortSelect.addEventListener("change", renderProducts);
+
+grid.addEventListener("click", event => {
+  const cartButton = event.target.closest("[data-cart]");
+  const wishlistButton = event.target.closest("[data-wishlist]");
+
+  if (cartButton) {
+    const id = Number(cartButton.dataset.cart);
+    const product = products.find(item => item.id === id);
+
+    if (product) {
+      cart.push(product);
+      document.getElementById("cartCount").textContent = cart.length;
+      showToast(product.name + " added to bag!");
+    }
+  }
+
+  if (wishlistButton) {
+    const id = Number(wishlistButton.dataset.wishlist);
+    const product = products.find(item => item.id === id);
+
+    if (!product) return;
+
+    if (wishlist.includes(id)) {
+      wishlist = wishlist.filter(item => item !== id);
+      showToast("Removed from wishlist");
+    } else {
+      wishlist.push(id);
+      showToast(product.name + " added to wishlist!");
+    }
+
+    document.getElementById("wishlistCount").textContent = wishlist.length;
+    renderProducts();
+  }
+});
+
+renderProducts();
+
+// Collection links can open the matching category.
+const categoryFromURL =
+  new URLSearchParams(window.location.search).get("category");
+
+const categoryAliases = {
+  rings: "ring",
+  ring: "ring",
+  lockets: "locket",
+  locket: "locket",
+  necklaces: "necklace",
+  necklace: "necklace",
+  earrings: "earrings",
+  bracelet: "bracelet",
+  bracelets: "bracelet",
+  gold: "gold"
+};
+
+if (categoryFromURL && categoryAliases[categoryFromURL.toLowerCase()]) {
+  const category = categoryAliases[categoryFromURL.toLowerCase()];
+  const filterButton = document.querySelector(
+    `.filter-btn[data-filter="${category}"]`
+  );
+
+  if (filterButton) filterButton.click();
+}
+
+// Basic mobile navigation
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("open");
+  });
+}
+
+// Demo cart and wishlist drawers
+function toggleDrawer(id, open) {
+  const element = document.getElementById(id);
+  if (element) element.classList.toggle("open", open);
+}
+
+document.getElementById("openCart")?.addEventListener("click", () => {
+  const contents = document.getElementById("cartItems");
+  contents.innerHTML = cart.length
+    ? cart.map(item => `
+      <div style="padding:12px 0;border-bottom:1px solid #443923">
+        ${item.name}<br>
+        <strong>${formatPrice(item.price)}</strong>
+      </div>
+    `).join("")
+    : "<p>Your shopping bag is empty.</p>";
+
+  document.getElementById("cartTotal").textContent =
+    formatPrice(cart.reduce((sum, item) => sum + item.price, 0));
+
+  toggleDrawer("cartOverlay", true);
+});
+
+document.getElementById("closeCart")?.addEventListener("click", () => {
+  toggleDrawer("cartOverlay", false);
+});
+
+document.getElementById("openWishlist")?.addEventListener("click", () => {
+  const contents = document.getElementById("wishlistItems");
+  const savedProducts = products.filter(item => wishlist.includes(item.id));
+
+  contents.innerHTML = savedProducts.length
+    ? savedProducts.map(item => `
+      <div style="padding:12px 0;border-bottom:1px solid #443923">
+        ${item.name}<br>
+        <strong>${formatPrice(item.price)}</strong>
+      </div>
+    `).join("")
+    : "<p>Your wishlist is empty.</p>";
+
+  toggleDrawer("wishlistOverlay", true);
+});
+
+document.getElementById("closeWishlist")?.addEventListener("click", () => {
+  toggleDrawer("wishlistOverlay", false);
+});
+
+document.getElementById("checkoutBtn")?.addEventListener("click", () => {
+  if (!cart.length) {
+    showToast("Your shopping bag is empty.");
+    return;
+  }
+
+  showToast("Demo checkout: connect a payment/order system to place real orders.");
+});
+
+document.querySelectorAll(".drawer-backdrop").forEach(overlay => {
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay) {
+      overlay.classList.remove("open");
+    }
+  });
+});
+</script>
+
+</body>
+</html>

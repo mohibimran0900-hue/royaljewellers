@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080807">
+  <title>Royal Jewellers | Timeless Luxury</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announcement">
+  ✦ ROYAL LUXURY, EVERYDAY ELEGANCE ✦
+  <span>Explore our signature collection</span>
+</div>
+
+<header class="navbar">
+  <a class="logo" href="index.html">
+    <span class="crown">♛</span>
+    <span>ROYAL<small>JEWELLERS</small></span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle">☰</button>
+
+  <nav id="navMenu">
+    <a class="active" href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="shop.html">Shop</a>
+    <a href="collection.html">Collection</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="icon-button" id="openWishlist">
+      ♡ <span id="wishlistCount">0</span>
+    </button>
+    <button class="icon-button" id="openCart">
+      🛒 <span id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">✦ LUXURY REDEFINED ✦</span>
+
+      <h1>Jewellery fit<br>for <em>Royalty.</em></h1>
+
+      <h2>Timeless Elegance, Forever Yours.</h2>
+
+      <p>
+        Discover exquisite rings, meaningful lockets and statement
+        necklaces — carefully presented for your most memorable moments.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn gold-btn" href="shop.html">
+          Explore the Shop →
+        </a>
+        <a class="btn outline-btn" href="collection.html">
+          Our Collections
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <strong>03</strong>
+          <small>Signature Categories</small>
+        </div>
+        <div>
+          <strong>Royal</strong>
+          <small>Inspired Designs</small>
+        </div>
+        <div>
+          <strong>Timeless</strong>
+          <small>Style & Elegance</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hero-image-frame">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=90"
+             alt="Luxury necklace">
+      </div>
+
+      <div class="floating-glass glass-card">
+        <span class="mini-crown">♛</span>
+        <strong>The Royal Edit</strong>
+        <small>Elegance in every detail</small>
+      </div>
+
+      <div class="gold-orbit orbit-one"></div>
+      <div class="gold-orbit orbit-two"></div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="trust-strip">
+    <article>
+      <span>✧</span>
+      <div>
+        <b>Curated Designs</b>
+        <small>Thoughtful style selection</small>
+      </div>
+    </article>
+
+    <article>
+      <span>◇</span>
+      <div>
+        <b>Secure Experience</b>
+        <small>Demo checkout included</small>
+      </div>
+    </article>
+
+    <article>
+      <span>♧</span>
+      <div>
+        <b>Gift-Worthy Style</b>
+        <small>For meaningful moments</small>
+      </div>
+    </article>
+
+    <article>
+      <span>♡</span>
+      <div>
+        <b>Customer Care</b>
+        <small>Here to help you</small>
+      </div>
+    </article>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="featured">
+    <div class="section-heading reveal">
+      <span class="eyebrow">HANDPICKED FOR YOU</span>
+      <h2>Our Signature <em>Collection</em></h2>
+      <p>Find a piece that feels uniquely yours.</p>
+    </div>
+
+    <div class="shop-toolbar">
+      <div class="filter-pills" id="homeFilters">
+        <button class="filter-btn active" data-filter="all">All Jewellery</button>
+        <button class="filter-btn" data-filter="ring">Rings</button>
+        <button class="filter-btn" data-filter="locket">Lockets</button>
+        <button class="filter-btn" data-filter="necklace">Necklaces</button>
+      </div>
+
+      <a class="text-link" href="shop.html">View all products →</a>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- EDITORIAL -->
+  <section class="editorial reveal">
+    <div class="editorial-image">
+      <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1000&q=85"
+           alt="Elegant jewellery details">
+    </div>
+
+    <div class="editorial-copy">
+      <span class="eyebrow">THE ART OF FINE JEWELLERY</span>
+      <h2>Every Piece Tells<br>A <em>Royal Story.</em></h2>
+
+      <p>
+        Some moments deserve more than words. Explore elegant designs
+        inspired by love, celebration and lasting memories.
+      </p>
+
+      <a href="collection.html" class="btn gold-btn">
+        Discover the Collections →
+      </a>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="category-section section">
+    <div class="section-heading reveal">
+      <span class="eyebrow">EXPLORE BY STYLE</span>
+      <h2>Find Your <em>Signature</em></h2>
+      <p>Three collections, endless ways to express yourself.</p>
+    </div>
+
+    <div class="category-grid">
+      <a class="category-card" href="shop.html?category=ring">
+        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=85"
+             alt="Elegant ring">
+        <span>01 / THE RING EDIT</span>
+        <h3>Rings</h3>
+        <b>Explore rings ↗</b>
+      </a>
+
+      <a class="category-card" href="shop.html?category=locket">
+        <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=85"
+             alt="Pendant locket">
+        <span>02 / THE LOCKET EDIT</span>
+        <h3>Lockets</h3>
+        <b>Explore lockets ↗</b>
+      </a>
+
+      <a class="category-card" href="shop.html?category=necklace">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85"
+             alt="Statement necklace">
+        <span>03 / THE NECKLACE EDIT</span>
+        <h3>Necklaces</h3>
+        <b>Explore necklaces ↗</b>
+      </a>
+    </div>
+  </section>
+
+  <!-- BRAND QUOTE -->
+  <section class="quote-band">
+    <span>“</span>
+    <p>
+      Luxury is not just what you wear. It is the feeling a special
+      piece leaves with you.
+    </p>
+    <small>THE ROYAL JEWELLERS PHILOSOPHY</small>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter section">
+    <span class="eyebrow">A LITTLE ROYAL LUXURY</span>
+    <h2>Stay in the <em>Golden Loop</em></h2>
+    <p>Receive updates about new collections and special announcements.</p>
+
+    <form id="newsletterForm" class="newsletter-form">
+      <input type="email" placeholder="Enter your email address" required>
+      <button class="btn gold-btn" type="submit">Subscribe →</button>
+    </form>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <a class="logo footer-logo" href="index.html">
+    <span class="crown">♛</span>
+    <span>ROYAL<small>JEWELLERS</small></span>
+  </a>
+
+  <p>Timeless elegance. Beautifully yours.</p>
+
+  <div class="footer-links">
+    <a href="about.html">Our Story</a>
+    <a href="shop.html">Shop</a>
+    <a href="collection.html">Collections</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="footer-bottom">
+    <small>© 2026 Royal Jewellers. Demo storefront.</small>
+    <small>Designed with ✦ and elegance</small>
+  </div>
+</footer>
+
+<!-- NOTIFICATIONS -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- SHOPPING CART -->
+<div class="drawer-backdrop" id="cartOverlay">
+  <aside class="drawer glass-card">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">YOUR SELECTION</span>
+        <h2>Shopping Bag</h2>
+      </div>
+      <button class="close-btn" id="closeCart">×</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="drawer-bottom">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <strong id="cartTotal">Rs. 0</strong>
+      </div>
+
+      <p class="muted tiny">
+        Delivery and final charges are not calculated in this demo.
+      </p>
+
+      <button class="btn gold-btn full-btn" id="checkoutBtn">
+        Continue to Checkout →
+      </button>
+    </div>
+  </aside>
+</div>
+
+<!-- WISHLIST -->
+<div class="drawer-backdrop" id="wishlistOverlay">
+  <aside class="drawer glass-card">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">SAVED PIECES</span>
+        <h2>Your Wishlist</h2>
+      </div>
+      <button class="close-btn" id="closeWishlist">×</button>
+    </div>
+    <div id="wishlistItems"></div>
+  </aside>
+</div>
+
+<!-- QUICK VIEW -->
+<div class="modal-backdrop" id="quickView">
+  <div class="quick-modal glass-card">
+    <button class="close-btn modal-x" id="closeQuickView">×</button>
+    <div id="quickViewContent"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="modal-backdrop" id="checkoutModal">
+  <div class="checkout-modal glass-card">
+    <button class="close-btn modal-x" id="closeCheckout">×</button>
+
+    <span class="eyebrow">ROYAL CHECKOUT</span>
+    <h2>Complete Your <em>Order</em></h2>
+    <p class="muted tiny">
+      Demo checkout only. No real order or payment is processed.
+    </p>
+
+    <form id="checkoutForm">
+      <label>Full name</label>
+      <input name="name" required placeholder="Your full name">
+
+      <label>Phone number</label>
+      <input name="phone" type="tel" required placeholder="03XXXXXXXXX">
+
+      <label>Delivery address</label>
+      <textarea name="address" required placeholder="Your complete address"></textarea>
+
+      <label>Payment preference</label>
+      <select name="payment">
+        <option>Cash on Delivery (Demo)</option>
+        <option>Bank Transfer (Demo only)</option>
+      </select>
+
+      <div class="checkout-total">
+        Order total <strong id="checkoutTotal">Rs. 0</strong>
+      </div>
+
+      <button class="btn gold-btn full-btn" type="submit">
+        Place Demo Order →
+      </button>
+    </form>
+  </div>
+</div>
+
+<button id="backToTop" class="back-top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
